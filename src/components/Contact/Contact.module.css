@@ -1,0 +1,68 @@
+.footerWrapper {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0; /* Stays behind everything */
+  background-color: #1a1a1a;
+  color: #eaddd3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(60px, 12vw, 180px);
+  font-weight: 400;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 5vh;
+}
+
+/* Button with subtle magnetic hover */
+.contactBtnWrapper {
+  padding: 20px; /* Safe area for magnetic hover calculations */
+}
+
+.contactBtn {
+  background: transparent;
+  color: #eaddd3;
+  border: 1px solid rgba(234, 221, 211, 0.3);
+  border-radius: 50px;
+  padding: 18px 40px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  transition: border-color 0.4s ease, color 0.4s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.contactBtn:hover {
+  border-color: #eaddd3;
+}
+
+.subFooter {
+  position: absolute;
+  bottom: 40px;
+  width: 90vw;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.5;
+}

@@ -1,0 +1,128 @@
+.hero {
+  position: relative;
+  width: 100vw;
+  height: 95vh;
+  display: flex;
+  justify-content: space-between;
+  overflow: hidden; /* To handle image mask and bleed */
+}
+
+.textContent {
+  position: relative;
+  z-index: 2;
+  width: 50%;
+  padding-left: 10vw;
+  padding-top: 25vh; /* Push down to balance */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.titleContainer {
+  margin-bottom: 3rem;
+}
+
+.titleLine {
+  overflow: hidden; /* For masking text reveal */
+  line-height: 0.85; /* Breaking the box, super tight */
+}
+
+.titleLine span {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: clamp(60px, 8vw, 120px);
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+  transform: translateY(110%); /* Initial state for animation */
+}
+
+.paragraph {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 320px;
+  color: var(--color-text);
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.ctaButton {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  border: none;
+  border-radius: 40px;
+  padding: 12px 28px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.ctaButton span {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-block;
+}
+
+.ctaButton::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: #000;
+  z-index: 1;
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ctaButton:hover::before {
+  height: 100%;
+}
+
+.ctaButton:hover span {
+  transform: translateX(2px);
+}
+
+.imageWrapper {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 40vw;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* The mask that slides away */
+.imageMask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg);
+  z-index: 2;
+}
+
+.imageContainer {
+  width: 100%;
+  height: 120%; /* Extra height for parallax */
+  position: relative;
+  top: -10%; /* Offset for parallax */
+  transform: scale(1.05); /* Initial scale for reveal */
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}

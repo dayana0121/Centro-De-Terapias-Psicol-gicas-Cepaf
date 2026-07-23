@@ -1,0 +1,76 @@
+.section {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.leftHalf, .rightHalf {
+  width: 50vw;
+  height: 100vh;
+}
+
+.leftHalf {
+  background-color: var(--color-text); /* #2A2A2A */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-left: 10vw; /* Align to the grid interior */
+}
+
+.rightHalf {
+  background-color: #d8caba; /* Arena claro */
+}
+
+.textColumn {
+  width: 100%;
+  max-width: 300px; /* Narrow editorial column */
+  color: var(--color-bg);
+  position: relative;
+  z-index: 2;
+}
+
+.textColumn h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 4vw, 56px);
+  margin-bottom: 2rem;
+  line-height: 1.1;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.textColumn p {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.imageWrapper {
+  position: absolute;
+  top: 50%;
+  left: 70%;
+  transform: translate(-50%, -50%);
+  width: 60vw;
+  height: 50vh;
+  z-index: 3;
+  overflow: hidden;
+}
+
+.imageContainer {
+  width: 100%;
+  height: 100%;
+  transform: scale(1.05); /* Initial for the reverse scale down */
+  position: relative;
+}
+
+.imagePlaceholder {
+  width: 100%;
+  height: 100%;
+  background-color: #55625c; /* Sage green placeholder for the missing massive horizontal photo */
+  background-image: linear-gradient(135deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent);
+  background-size: 10px 10px;
+}
