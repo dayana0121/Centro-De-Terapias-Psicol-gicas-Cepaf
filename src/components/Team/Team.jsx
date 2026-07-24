@@ -3,57 +3,64 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Team.module.css';
 
-import teamImage from '../../assets/images/team.png';
+import teamFemale from '../../assets/images/team.png';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const teamMembers = [
+  {
+    role: "Está conformado por un equipo de Psicólogas y Psicólogo con especialidad. Las atenciones son dirigidas a niños, adolescentes , adultos y parejas",
+    image: teamFemale,
+    desc: "Acompañamos procesos desde la empatía profunda."
+  },
+];
+
 const Team = () => {
   const sectionRef = useRef(null);
-  const textTitleRef = useRef(null);
-  const textParagraphRefs = useRef([]);
-  const imageWrapperRef = useRef(null);
-  const imageContainerRef = useRef(null);
+  const titleRef = useRef(null);
+  const profilesRef = useRef([]);
 
   useEffect(() => {
-    // 1. Enter animation
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 60%",
+    // Title animation
+    gsap.fromTo(titleRef.current,
+      { opacity: 0, y: 50 },
+      {
+        opacity: 1, y: 0, duration: 1.5, ease: "power4.out",
+        scrollTrigger: {
+          trigger: titleRef.current,
+          start: "top 80%",
+        }
       }
-    });
+    );
 
-    // Fade up texts
-    tl.to([textTitleRef.current, ...textParagraphRefs.current], {
-      y: 0,
-      opacity: 1,
-      duration: 1.2,
-      stagger: 0.1,
-      ease: "power4.out"
-    });
+    // Profile animations (Parallax + Reveal)
+    profilesRef.current.forEach((el, index) => {
+      const img = el.querySelector(`.${styles.image}`);
+      const textBlock = el.querySelector(`.${styles.textBlock}`);
 
-    // Reverse scale down on image (from 1.05 to 1.0)
-    gsap.to(imageContainerRef.current, {
-      scale: 1,
-      duration: 1.5,
-      ease: "power4.out",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 70%",
-      }
-    });
+      // Image Parallax
+      gsap.to(img, {
+        yPercent: 15,
+        ease: "none",
+        scrollTrigger: {
+          trigger: el,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: true,
+        }
+      });
 
-    // 2. Magnetic drag (Sticky delay) on the image wrapper
-    // The photo resists scrolling out
-    gsap.to(imageWrapperRef.current, {
-      y: '20vh', // Moves down visually to counter the scroll up
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "center center",
-        end: "bottom top",
-        scrub: 1, // Scrub with a 1-second lag makes it feel 'magnetic' and heavy
-      }
+      // Text Reveal
+      gsap.fromTo(textBlock,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1, y: 0, duration: 1.2, ease: "power3.out",
+          scrollTrigger: {
+            trigger: el,
+            start: "top 70%",
+          }
+        }
+      );
     });
 
     return () => {
@@ -61,42 +68,40 @@ const Team = () => {
     };
   }, []);
 
-  const addToParagraphs = (el) => {
-    if (el && !textParagraphRefs.current.includes(el)) {
-      textParagraphRefs.current.push(el);
+  const addToProfiles = (el) => {
+    if (el && !profilesRef.current.includes(el)) {
+      profilesRef.current.push(el);
     }
   };
 
   return (
-    <section className={styles.section} ref={sectionRef}>
-      
-      {/* Left Dark Column */}
-      <div className={styles.leftHalf}>
-        <div className={styles.textColumn}>
-          <h2 ref={textTitleRef}>Acompañamos</h2>
-          <p ref={addToParagraphs}>
-            En CEPAF no encontrarás batas clínicas ni escritorios distantes. 
-            Creemos que la verdadera transformación ocurre en un entorno cálido.
-          </p>
-          <p ref={addToParagraphs}>
-            Nuestro equipo está compuesto por psicólogos profundamente empáticos, 
-            dedicados a brindarte un apoyo incondicional y herramientas comprobadas 
-            para cada etapa de tu vida.
-          </p>
-        </div>
+    <section className={styles.teamSection} ref={sectionRef}>
+      <div className={styles.header}>
+        <h2 ref={titleRef} className={styles.mainTitle}>Nuestro equipo</h2>
       </div>
 
-      {/* Right Sand Column */}
-      <div className={styles.rightHalf}></div>
-
-      {/* Center Image overlapping both sides */}
-      <div className={styles.imageWrapper} ref={imageWrapperRef}>
-        <div className={styles.imageContainer} ref={imageContainerRef}>
-          {/* Placeholder due to rate limits. Would be a horizontal team/environment photo */}
-          <img src={teamImage} alt="Equipo de trabajo" className={styles.image} />
-        </div>
+      <div className={styles.profilesList}>
+        {teamMembers.map((member, idx) => (
+          <div 
+            key={idx} 
+            className={`${styles.profileWrapper} ${idx % 2 !== 0 ? styles.reverse : ''}`}
+            ref={addToProfiles}
+          >
+            <div className={styles.imageContainer}>
+              <div className={styles.imageReveal}>
+                <img src={member.image} alt={member.name} className={styles.image} />
+              </div>
+            </div>
+            
+            <div className={styles.textBlock}>
+              <h3 className={styles.name}>{member.name}</h3>
+              <p className={styles.role}>{member.role}</p>
+              <div className={styles.line}></div>
+              <p className={styles.desc}>{member.desc}</p>
+            </div>
+          </div>
+        ))}
       </div>
-
     </section>
   );
 };

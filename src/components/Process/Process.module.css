@@ -1,0 +1,77 @@
+.processSection {
+  background-color: var(--color-bg);
+  min-height: 150vh;
+  position: relative;
+}
+
+.stickyContainer {
+  padding: 15vh 5%;
+}
+
+.header {
+  margin-bottom: 10vh;
+}
+
+.mainTitle {
+  font-family: var(--font-primary);
+  font-size: clamp(3rem, 5vw, 5rem);
+  font-weight: 300;
+  color: var(--color-text);
+  letter-spacing: -0.02em;
+}
+
+.stepsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20vh; /* Mucho espacio para que el scroll revele de a poco */
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.stepBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  .stepBlock {
+    flex-direction: row;
+    gap: 4rem;
+    align-items: flex-start;
+  }
+}
+
+.stepNum {
+  font-family: var(--font-primary);
+  font-size: clamp(4rem, 8vw, 8rem);
+  font-weight: 300;
+  color: var(--color-accent);
+  line-height: 0.8;
+  opacity: 0.8;
+}
+
+.stepContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.stepTitle {
+  font-family: var(--font-primary);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--color-text);
+}
+
+.stepText {
+  font-family: var(--font-secondary);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+}

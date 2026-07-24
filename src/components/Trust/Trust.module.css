@@ -1,0 +1,88 @@
+.trustSection {
+  height: 40vh;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5%;
+  background-color: var(--color-bg);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  text-align: center;
+  max-width: 800px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    width: 100%;
+  }
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .rating {
+    width: 45%;
+  }
+}
+
+.star {
+  color: var(--color-accent);
+  font-size: 1.5rem;
+  margin-right: 0.2rem;
+}
+
+.ratingText {
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+}
+
+.divider {
+  width: 1px;
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .divider {
+    display: block;
+  }
+}
+
+.credential {
+  font-family: var(--font-secondary);
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: var(--color-text);
+  font-weight: 300;
+}
+
+@media (min-width: 768px) {
+  .credential {
+    width: 45%;
+    text-align: right;
+  }
+}
+
+.credential strong {
+  font-weight: 500;
+  color: var(--color-accent);
+}

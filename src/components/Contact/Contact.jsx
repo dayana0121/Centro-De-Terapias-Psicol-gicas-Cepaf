@@ -46,18 +46,33 @@ const Contact = () => {
   return (
     <footer className={styles.footerWrapper}>
       <div className={styles.content}>
-        <h2 className={styles.title}>¿Hablamos?</h2>
+        <h2 className={styles.title}>Demos el primer paso.</h2>
         
         <div className={styles.contactBtnWrapper} ref={wrapperRef}>
-          <button className={styles.contactBtn} ref={btnRef}>
-            Agendar una cita
-          </button>
+          <a href="https://wa.me/51952393069" target="_blank" rel="noopener noreferrer" className={styles.contactBtnLink}>
+            <button className={styles.contactBtn} ref={btnRef}>
+              Agendar Cita
+            </button>
+          </a>
+        </div>
+      </div>
+
+      <div className={styles.linksContainer}>
+        <div className={styles.linksGroup}>
+          <h3>Social</h3>
+          <a href="https://www.instagram.com/cepaf_centropsicologico" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://www.facebook.com/Terapiaspsicologicascepaf/" target="_blank" rel="noopener noreferrer">Facebook</a>
+        </div>
+        <div className={styles.linksGroup}>
+          <h3>Contacto</h3>
+          <a href="https://wa.me/51952393069" target="_blank" rel="noopener noreferrer">WhatsApp (+51) 952 393 069</a>
+          <a href="mailto:cepafpasitostraviesos@gmail.com">cepafpasitostraviesos@gmail.com</a>
         </div>
       </div>
 
       <div className={styles.subFooter}>
-        <span>© CEPAF {new Date().getFullYear()}</span>
-        <span>Santuario Digital</span>
+        <span>© Centro De Terapias Psicológicas-Cepaf {new Date().getFullYear()}</span>
+        <span>Acompañamiento Profesional</span>
       </div>
     </footer>
   );

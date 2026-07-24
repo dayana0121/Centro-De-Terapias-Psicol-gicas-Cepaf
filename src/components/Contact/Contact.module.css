@@ -5,8 +5,8 @@
   width: 100vw;
   height: 100vh;
   z-index: 0; /* Stays behind everything */
-  background-color: #1a1a1a;
-  color: #eaddd3;
+  background-color: var(--color-bg);
+  color: var(--color-text);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -18,40 +18,90 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-bottom: 8vh;
 }
 
 .title {
-  font-family: var(--font-serif);
-  font-size: clamp(60px, 12vw, 180px);
-  font-weight: 400;
+  font-family: var(--font-primary);
+  font-size: clamp(40px, 8vw, 120px);
+  font-weight: 300;
   margin: 0;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin-bottom: 5vh;
 }
 
-/* Button with subtle magnetic hover */
 .contactBtnWrapper {
-  padding: 20px; /* Safe area for magnetic hover calculations */
+  padding: 20px;
+}
+
+.contactBtnLink {
+  text-decoration: none;
 }
 
 .contactBtn {
-  background: transparent;
-  color: #eaddd3;
-  border: 1px solid rgba(234, 221, 211, 0.3);
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: none;
   border-radius: 50px;
-  padding: 18px 40px;
-  font-family: var(--font-sans);
-  font-size: 12px;
+  padding: 20px 45px;
+  font-family: var(--font-secondary);
+  font-size: 1rem;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.1em;
   cursor: pointer;
-  transition: border-color 0.4s ease, color 0.4s ease, transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
   outline: none;
 }
 
 .contactBtn:hover {
-  border-color: #eaddd3;
+  opacity: 0.9;
+}
+
+.linksContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  width: 80%;
+  max-width: 800px;
+  text-align: center;
+  margin-bottom: 10vh;
+}
+
+@media (min-width: 768px) {
+  .linksContainer {
+    flex-direction: row;
+    justify-content: space-around;
+    text-align: left;
+  }
+}
+
+.linksGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.linksGroup h3 {
+  font-family: var(--font-secondary);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  margin-bottom: 0.5rem;
+}
+
+.linksGroup a {
+  font-family: var(--font-primary);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.linksGroup a:hover {
+  opacity: 0.7;
 }
 
 .subFooter {
@@ -60,8 +110,8 @@
   width: 90vw;
   display: flex;
   justify-content: space-between;
-  font-family: var(--font-sans);
-  font-size: 11px;
+  font-family: var(--font-secondary);
+  font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
   opacity: 0.5;
