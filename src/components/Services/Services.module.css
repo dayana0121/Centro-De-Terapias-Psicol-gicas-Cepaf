@@ -2,7 +2,7 @@
   position: relative;
   width: 100vw;
   background-color: var(--color-bg);
-  padding: 15vh 0;
+  padding: 6vh 0;
   display: flex;
 }
 
@@ -13,7 +13,7 @@
 }
 
 .header {
-  margin-bottom: 5vh;
+  margin-bottom: 2vh;
 }
 
 .header h2 {
@@ -64,12 +64,12 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  padding-bottom: 30vh;
+  padding-bottom: 10vh;
 }
 
 .serviceItem {
   position: relative;
-  padding: 5vh 0;
+  padding: 3vh 0;
 }
 
 .serviceItem::after {

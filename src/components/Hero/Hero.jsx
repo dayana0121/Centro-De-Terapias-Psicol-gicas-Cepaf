@@ -104,7 +104,11 @@ const Hero = () => {
             Un espacio seguro y profesional para ti y tu familia en el corazón de Carabayllo.
           </p>
           <button className={styles.ctaButton}>
-            <span>Hablemos hoy</span>
+            <span>
+              <a href="https://wa.me/51952393069" className={styles.contactBtnLink}>
+              Hablemos hoy
+              </a>
+              </span>
           </button>
         </div>
       </div>

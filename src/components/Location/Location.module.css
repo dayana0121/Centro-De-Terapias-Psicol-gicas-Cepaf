@@ -1,7 +1,7 @@
 .locationSection {
   background-color: var(--color-bg);
-  padding: 15vh 5%;
-  min-height: 100vh;
+  padding: 6vh 5%;
+  min-height: auto;
   display: flex;
   align-items: center;
 }
@@ -13,7 +13,7 @@
 }
 
 .header {
-  margin-bottom: 8vh;
+  margin-bottom: 4vh;
 }
 
 .mainTitle {
@@ -27,14 +27,14 @@
 .content {
   display: flex;
   flex-direction: column;
-  gap: 4rem;
+  gap: 2rem;
 }
 
 @media (min-width: 1024px) {
   .content {
     flex-direction: row;
     align-items: center;
-    gap: 8vw;
+    gap: 4vw;
   }
 }
 
@@ -42,7 +42,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .desc {

@@ -1,15 +1,15 @@
 .processSection {
   background-color: var(--color-bg);
-  min-height: 150vh;
+  min-height: auto;
   position: relative;
 }
 
 .stickyContainer {
-  padding: 15vh 5%;
+  padding: 6vh 5%;
 }
 
 .header {
-  margin-bottom: 10vh;
+  margin-bottom: 4vh;
 }
 
 .mainTitle {
@@ -23,7 +23,7 @@
 .stepsContainer {
   display: flex;
   flex-direction: column;
-  gap: 20vh; /* Mucho espacio para que el scroll revele de a poco */
+  gap: 6vh;
   max-width: 800px;
   margin: 0 auto;
 }
